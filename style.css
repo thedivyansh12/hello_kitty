@@ -32,6 +32,13 @@ body {
   position: relative;
 }
 
+/* Global image safety net: no <img> can ever overflow its container */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
@@ -519,7 +526,7 @@ body.js-active [data-reveal].is-visible {
 
 .scrapbook-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 34px;
   max-width: 1100px;
   margin: 0 auto;
@@ -527,6 +534,7 @@ body.js-active [data-reveal].is-visible {
 
 .polaroid {
   position: relative;
+  min-width: 0;
   background: var(--white);
   padding: 14px 14px 22px;
   border-radius: 10px;
@@ -823,13 +831,13 @@ body.js-active [data-reveal].is-visible {
    RESPONSIVE
 =================================================== */
 @media (max-width: 860px) {
-  .scrapbook-grid { grid-template-columns: repeat(2, 1fr); }
+  .scrapbook-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav-links { gap: 16px; }
   .nav-links a { font-size: 0.85rem; }
 }
 
 @media (max-width: 520px) {
-  .scrapbook-grid { grid-template-columns: 1fr; }
+  .scrapbook-grid { grid-template-columns: minmax(0, 1fr); }
   .navbar { flex-direction: column; gap: 10px; padding: 14px 6vw; }
   .reasons-card { padding: 40px 26px; }
   .ticker-content span { font-size: 0.78rem; }
