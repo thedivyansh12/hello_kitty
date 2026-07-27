@@ -139,8 +139,18 @@ function setupSendLove() {
   if (!btn) return;
 
   btn.addEventListener('click', (event) => {
-    const originX = event.clientX;
-    const originY = event.clientY;
+    // Mobile browsers don't always report reliable clientX/clientY on
+    // tap-triggered click events, so fall back to the button's own
+    // position when that happens.
+    let originX = event.clientX;
+    let originY = event.clientY;
+
+    if (!originX && !originY) {
+      const rect = btn.getBoundingClientRect();
+      originX = rect.left + rect.width / 2;
+      originY = rect.top + rect.height / 2;
+    }
+
     const symbols = ['💖', '💕', '💗', '🎀'];
     const COUNT = 12;
 
